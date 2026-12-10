@@ -1,0 +1,16 @@
+# Build artifacts and downloads
+/cache/
+/out/
+/release/
+/serpent
+/serpent.sh
+/serpent.tar.gz
+
+# Local dev helpers & temporary markers
+/dev/
+src/stage2/hold
+
+# OS / editor clutter
+.DS_Store
+*.swp
+*~

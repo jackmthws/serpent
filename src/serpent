@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+SERPENT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "${SERPENT_DIR}/stage1/run.sh" "$@"
