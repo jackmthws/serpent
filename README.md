@@ -92,6 +92,10 @@ Serpent was made possible by:
 - **[drakeerv](https://github.com/drakeerv)** (NoAVB PoC adaptation)
 - **[LittlenineEnnea](https://github.com/LittlenineEnnea)** (NoAVB PoC)
 
+### AI Usage
+
+Serpent was developed with Google's Gemini 4 Neon and Tencent's Hy4 in order to take the unlock from a proof-of-concept to an end-to-end solution for bootloader unlocking the onn 8.1" Core.
+
 ## License
 
 Serpent is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE) for the full text and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for third-party component notices (`magiskboot` v31.1 and Android NDK).
