@@ -82,23 +82,23 @@ preflight_battery() {
 }
 
 preflight_vab_clean() {
-    local cow snap
+    local status
 
-    for cow in /dev/block/mapper/*-cow*; do
-        if [ -e "$cow" ]; then
-            log_error "Active Virtual A/B snapshot detected (${cow}); wait for the OTA merge to complete before running serpent"
+    status=$(SERPENT_CURRENT_SLOT="$SLOT" "${SERPENT_DIR}/stage2/bin/bcb" --merge-status 2>/dev/null) || status="unknown"
+
+    case "$status" in
+        none|cancelled|unsupported)
+            log_info "Preflight OTA state OK (Virtual A/B MergeStatus=${status})"
+            ;;
+        snapshotted|merging)
+            log_error "Virtual A/B snapshot merge in progress (MergeStatus=${status}); wait for the OTA merge to finish before running serpent"
             return 1
-        fi
-    done
-
-    for snap in /metadata/ota/snapshots/*; do
-        if [ -e "$snap" ]; then
-            log_error "Pending Virtual A/B OTA snapshot detected (${snap}); wait for the OTA merge to complete before running serpent"
+            ;;
+        *)
+            log_error "Cannot determine Virtual A/B merge status (got '${status}'); refusing to unlock"
             return 1
-        fi
-    done
-
-    log_info "Preflight Virtual A/B state OK (no pending snapshot merge)"
+            ;;
+    esac
 }
 
 preflight_free_space() {
